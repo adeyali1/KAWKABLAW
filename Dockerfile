@@ -18,6 +18,14 @@ RUN npm ci
 # Copy source code
 COPY . .
 
+# Build Arguments for Vite
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_ANON_KEY
+
+# Set Environment Variables for Build
+ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
+ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
+
 # List files to debug (optional, but helpful if build fails)
 RUN ls -la
 
